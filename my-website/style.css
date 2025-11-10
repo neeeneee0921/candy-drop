@@ -1,0 +1,254 @@
+/* ======================================================
+   공통 기본 설정
+====================================================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: '서강체 TTF', sans-serif;
+  min-height: 100vh;
+  background-image: url('background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  box-sizing: border-box;
+}
+
+/* ======================================================
+   중앙정렬 페이지 (draw.html, result.html 등)
+====================================================== */
+body.centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 결과 페이지 전용 숨김 처리 */
+body.centered#resultPage select,
+body.centered#resultPage #drawBtn,
+body.centered#resultPage .toggle 
+{display: none !important;
+}
+
+/* ======================================================
+   제목(h1)
+====================================================== */
+h1 {
+  font-family: 'HS봄바람체 2.1', cursive;
+  font-size: 48px;
+  color: white;
+  text-shadow: 0 0 4px rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+}
+
+/* ======================================================
+   링크
+====================================================== */
+body a {
+  color: white;
+  text-decoration: none;
+  font-size: 14pt; 
+  margin: 2px 0;
+  display: inline-block;
+}
+
+/* ======================================================
+   뽑기 결과
+====================================================== */
+#result {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+#result .drawn {
+  display: block;
+  font-size: 24pt;
+  line-height: 24pt;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+#result .toggle {
+  display: none;
+}
+
+/* ======================================================
+   records.html
+====================================================== */
+body.records {
+  text-align: left;
+  padding: 0% 0% 0% 3%; /* 상:10px, 좌우:50px, 하:20px */
+  background-image: url('background.jpg'); /* 기록 페이지도 고정 배경 적용 */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 제목 h1 */
+body.records h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  display: block;
+}
+
+/* 상단 링크/탑바 */
+body.records #topbar {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+  position: relative;
+  top: -6px; /* ↓ 여기 숫자 줄이면 더 붙음, 필요시 -8~-10까지 조절 가능 */
+}
+
+/* 링크 색상 */
+#topbar a {
+  font-size: 14pt;
+  color: white;
+  text-decoration: none;
+}
+
+/* 기록 초기화 버튼 */
+#clearBtn {
+  font-size: 12pt;
+  cursor: pointer;
+  background-color: rgba(0,0,0,0.5); 
+  color: white; 
+  position: absolute;
+  right: 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: '서강체 TTF', sans-serif;
+}
+#clearBtn:hover {
+  background-color: rgba(255,255,255,0.06);
+}
+
+/* 컨테이너 */
+#container {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+/* 왼쪽 토글 버튼 영역 */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* 토글 버튼 */
+.toggleBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 9pt;
+  border: none;
+  border-radius: 6px;
+  width: 120px;
+  height: 28px;
+  padding: 4px;
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  cursor: pointer;
+  font-family: '서강체 TTF', sans-serif;
+  text-align: center;
+}
+.toggleBtn.active {
+  background-color: rgba(28, 28, 28, 0.495); /* 어두운 회색 반투명 */
+  color: white;
+}
+
+/* 오른쪽 기록 영역 */
+#recordList {
+  flex: 1;
+  display: grid;
+  top: -30;
+  grid-template-columns: repeat(10, 1fr); /* 6열 고정 */
+  grid-template-rows: repeat(6, auto); /* 높이를 내용물에 맞춤 */
+  gap: 4px 4px;                          /* 세로/가로 간격 */
+  height: calc(100vh - 120px);           /* 화면 전체 높이 활용 */
+}
+
+/* 기록 박스 */
+.recordItem {
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10pt;
+  font-weight: 600;
+  color: #000;
+  user-select: none;
+  /* 그리드 영역에 맞춰 자동 높이 */
+  height: 60px;
+}
+.recordItem.picked {
+  color: white;
+}
+
+/* ======================================================
+   select / 버튼 스타일
+====================================================== */
+#list {
+  width: 200px;
+  height: 28px;
+  font-size: 12pt;
+  text-align: center;
+  margin-bottom: 6px;
+  color: white; 
+  background-color: rgba(0, 0, 0, 0.5); 
+  border: 1px solid white; 
+  border-radius: 6px;
+  font-family: '서강체 TTF', sans-serif;
+}
+
+#drawBtn, #saveBtn {
+  margin-bottom: 6px;
+  background-color: rgba(255,255,255,0.7);
+  color: black; 
+  font-family: '서강체 TTF', sans-serif;
+}
+
+select, button {
+  font-family: '서강체 TTF', sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+select {
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12pt;
+  text-align: center;
+}
+
+button {
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12pt;
+}
+
+button:hover {
+  background-color: rgba(255,255,255,0.9);
+}
+
+
+/* 제목(h1)과 링크(#topbar) 사이 간격 완전 제거 */
+body.records h1 {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.records #topbar {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}

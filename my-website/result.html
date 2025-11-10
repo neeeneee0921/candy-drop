@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>사탕 자판기</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="centered" id="resultPage">
+  <h1>결과</h1>
+  <br>
+
+  <!-- 결과 표시 -->
+  <p id="result"><span class="drawn"></span></p>
+
+  <!-- 기록 저장 버튼 -->
+  <br><button id="saveBtn">저장</button>
+
+  <!-- 다른 페이지 링크 -->
+  <br><a href="draw.html">뽑기 화면으로</a>
+  <a href="records.html">기록 보기</a>
+  <a href="index.html">홈으로</a>
+
+ <script>
+    // 기록 배열 불러오기
+    let records = JSON.parse(localStorage.getItem("records")) || [];
+
+    const resultEl = document.getElementById("result");
+    const saveBtn = document.getElementById("saveBtn");
+    
+    // URL에서 뽑기 결과 가져오기
+    const urlParams = new URLSearchParams(window.location.search);
+    const drawnResult = urlParams.get("draw");
+    const toggleResult = urlParams.get("toggle");
+
+    // **디코딩된 값 변수 생성 (저장 시 사용)**
+    const decodedDrawn = drawnResult ? decodeURIComponent(drawnResult) : null;
+    const decodedToggle = toggleResult ? decodeURIComponent(toggleResult) : null;
+
+
+    if(decodedDrawn && decodedToggle){
+      // 결과 페이지에 뽑힌 사탕 이름 표시
+      resultEl.querySelector(".drawn").textContent = decodedDrawn;
+    } else {
+      // 결과가 없을 때 처리
+      resultEl.querySelector(".drawn").textContent = "결과가 없습니다.";
+      saveBtn.style.display = 'none'; // 저장 버튼 숨김
+    }
+
+    // 기록 저장 버튼 클릭 이벤트
+    saveBtn.addEventListener("click", () => {
+      // **저장 시 디코딩된 변수 사용**
+      if (!decodedDrawn || !decodedToggle) return;
+      
+      // 로컬스토리지에 저장
+      records.push({ 
+        drawn: decodedDrawn, // 디코딩된 값 사용
+        toggle: decodedToggle // 디코딩된 값 사용
+      });
+      localStorage.setItem("records", JSON.stringify(records));
+  
+      // 저장 완료 표시
+      saveBtn.textContent = "저장 완료!";
+      saveBtn.disabled = true;
+    });
+</script>
+</body>
+</html>
